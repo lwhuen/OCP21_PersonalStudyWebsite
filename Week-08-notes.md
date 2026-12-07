@@ -58,6 +58,8 @@ Annotations and logging are on the exam at recognition level. They sit at the en
 
 Console input and output use the same streams. `System.in` is an `InputStream`. `System.out` is a `PrintStream`, which is an `OutputStream`. A line from the console is `new BufferedReader(new InputStreamReader(System.in)).readLine()`. Do not close `System.in` or `System.out`. Closing either one closes the console for the rest of the program.
 
+`System.console()` can return `null` in environments such as an IDE or a redirected shell. Check before calling `readLine()`. For file metadata, `Files.readAttributes(path, BasicFileAttributes.class)` returns a snapshot with methods such as `isRegularFile()`, `size()`, and `lastModifiedTime()`. Try it on a small file and a directory. Compare the result with `Files.walk`, which lists paths and needs try-with-resources.
+
 ### `Words`
 
 Create `notes.txt` in the working directory with one line, `Ada loves Java`. Then type this.
@@ -191,13 +193,13 @@ A resource bundle is a set of property files. For `Locale.FRANCE` and the base n
 2. `messages_fr`
 3. `messages`
 
-If the key is still missing, Java repeats that idea for the default locale. If the base bundle is missing too, `getBundle` throws `MissingResourceException`. A key found in a parent file is used when the more specific file does not define it.
+Bundle selection and key lookup happen separately. With the standard lookup, if neither French candidate exists, Java can try the default locale before returning the base bundle. Once a bundle is selected, `getString` looks for the key in that bundle and then in its parents. A missing key throws `MissingResourceException` without starting a new default-locale search. `getBundle` also throws that exception if it cannot find any suitable bundle.
 
 Put `messages.properties` (`hello=Hello`) and `messages_fr.properties` (`hello=Bonjour`) on the classpath and print both locales. That is the two-locale checklist item.
 
-### Recognition only
+### Common annotations and logging
 
-`@Override` checks an override. `@FunctionalInterface` checks that an interface has one abstract method. `@Deprecated` marks an element you should stop using. `@SuppressWarnings` silences a named warning. You will see these in snippets. You do not need to declare your own annotation type.
+`@Override` checks an override. `@FunctionalInterface` checks that an interface has one abstract method. `@Deprecated` marks an element you should stop using. `@SuppressWarnings` silences a named warning. `@SafeVarargs` is a promise about how code handles its varargs array, often used with a non-reifiable parameter such as `List<String>...`. It is allowed on varargs constructors and on static, final, or private varargs methods. It suppresses unchecked varargs warnings associated with the declaration and calls; it does not make unsafe code safe. Try compiling an ordinary overridable instance varargs method annotated with it, then make the method final and compare. You do not need to declare your own annotation type.
 
 `System.Logger` and `java.util.logging` are the logging names on the exam. A logger has levels. You log a level and a message. You do not configure a logging framework this week.
 
@@ -428,7 +430,7 @@ A thread’s states are `NEW`, `RUNNABLE`, `BLOCKED`, `WAITING`, `TIMED_WAITING`
 
 `thread.start()` schedules the thread. `thread.run()`, or calling `run` on the `Runnable` yourself, executes the body on the current thread and does not schedule a new one. Calling `start` twice throws `IllegalThreadStateException`.
 
-`ExecutorService` runs tasks. `Executors.newFixedThreadPool(1)` reuses one platform thread. `Executors.newVirtualThreadPerTaskExecutor()` starts a virtual thread per task. `Future.get` blocks until the task finishes and returns its value. `shutdown` rejects new tasks and lets the current tasks finish. `shutdownNow` interrupts running tasks and returns the tasks that had not started.
+`ExecutorService` runs tasks. `Executors.newFixedThreadPool(1)` reuses one platform thread. `Executors.newVirtualThreadPerTaskExecutor()` starts a virtual thread per task. `Future.get` blocks until the task finishes and returns its value. `shutdown` rejects new tasks and lets already submitted tasks finish. `shutdownNow` attempts to interrupt running tasks and returns tasks that had not started. A running task can continue if it ignores interruption.
 
 A plain `int` updated from two threads can lose increments. The two reads can see the same number and both write that number plus one. `AtomicInteger.incrementAndGet` and a `synchronized` block do not lose those updates.
 

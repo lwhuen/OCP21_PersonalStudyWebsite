@@ -15,6 +15,7 @@ SOURCES = [
     ("開始", [
         ("strategy.html", "溫習策略", "溫習策略.md"),
         ("study-plan.html", "15 週計劃", "OCP-Java-SE-21-study-plan.md"),
+        ("coverage.html", "考綱覆蓋", "OCP21-coverage.md"),
     ]),
     *[
         (
@@ -647,8 +648,9 @@ def home():
     body = f"""<div class="home">
 <header class="hero">
 <p class="kicker">1Z0-830 · 個人溫習站</p>
-<h1>八週筆記，放在同一頁裡看</h1>
-<p>日程同考試日只寫在 <a href="study-plan.html">15 週計劃</a>。先讀溫習策略，再打開當週筆記。詞彙只在忘記一個詞的時候查。未到的星期先不要翻。</p>
+<h1>理解 Java，準備 OCP 21</h1>
+<p>用八週筆記建立 Java 心智模型，再用計時題準備 1Z0-830。長遠將呢啲概念用喺 Automation 同 Security Testing。</p>
+<p>睇 <a href="strategy.html">溫習策略</a>了解幾時深究、點記筆記，再跟 <a href="study-plan.html">15 週計劃</a>打開當週內容。</p>
 <div class="home-status">
 <a id="resume" class="resume" hidden></a>
 <a id="due" class="resume due-card" href="review.html" hidden></a>

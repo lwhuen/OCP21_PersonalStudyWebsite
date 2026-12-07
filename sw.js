@@ -1,5 +1,5 @@
-const CACHE = "ocp21-df76b7ee66";
-const ASSETS = ["./", "index.html", "style.css?v=ed0f50ea0f", "search.js?v=ed0f50ea0f", "Week-01-glossary.html", "Week-01-notes.html", "Week-02-glossary.html", "Week-02-notes.html", "Week-03-glossary.html", "Week-03-notes.html", "Week-04-glossary.html", "Week-04-notes.html", "Week-05-glossary.html", "Week-05-notes.html", "Week-06-glossary.html", "Week-06-notes.html", "Week-07-glossary.html", "Week-07-notes.html", "Week-08-glossary.html", "Week-08-notes.html", "review.html", "stats.html", "strategy.html", "study-plan.html", "favicon.svg", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
+const CACHE = "ocp21-3419feb487";
+const ASSETS = ["./", "index.html", "style.css?v=24968a6bd6", "search.js?v=24968a6bd6", "Week-01-glossary.html", "Week-01-notes.html", "Week-02-glossary.html", "Week-02-notes.html", "Week-03-glossary.html", "Week-03-notes.html", "Week-04-glossary.html", "Week-04-notes.html", "Week-05-glossary.html", "Week-05-notes.html", "Week-06-glossary.html", "Week-06-notes.html", "Week-07-glossary.html", "Week-07-notes.html", "Week-08-glossary.html", "Week-08-notes.html", "coverage.html", "review.html", "stats.html", "strategy.html", "study-plan.html", "favicon.svg", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
 const CORE_COUNT = 4;
 
 const CORE = ASSETS.slice(0, CORE_COUNT);

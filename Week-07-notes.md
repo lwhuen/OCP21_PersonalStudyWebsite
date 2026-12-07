@@ -509,7 +509,7 @@ The run produces `{1=[a, a], 2=[bb]}`, `{1=2, 2=1}`, and `{false=[a], true=[bb, 
 
 `Stream.concat(Stream.of(1), Stream.of(2, 3))` is one stream of `1, 2, 3`. That is concatenation. The joined stream is parallel when either input is parallel. `flatMap` is decomposition: one element becomes its own stream, and those streams are joined. `reduce` is reduction.
 
-`stream.parallel()` and `list.parallelStream()` run the pipeline on more than one thread. `sequential()` switches that stream back. A parallel stream is still consumed once. `forEach` on a parallel stream does not promise encounter order. `forEachOrdered` does. A sum, or any `reduce` whose operator is associative and has no side effects, has the same result as the sequential stream. Do not store into an ordinary `ArrayList` from `forEach` on a parallel stream. That list is not safe for concurrent adds.
+`stream.parallel()` and `list.parallelStream()` set the pipeline to parallel mode. This permits concurrent execution without guaranteeing how many threads will run the work. `sequential()` switches that stream back. A parallel stream is still consumed once. `forEach` on a parallel stream does not promise encounter order. `forEachOrdered` does. A sum, or any `reduce` with an associative, stateless, non-interfering operator and a valid identity (when supplied), has the same result as the sequential stream. Do not store into an ordinary `ArrayList` from `forEach` on a parallel stream. That list is not safe for concurrent adds.
 
 ## Chapter 5 questions
 

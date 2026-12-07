@@ -217,6 +217,8 @@ D. The code does not compile
 
 `Deque` is a double-ended queue. As a stack, `push` and `pop` use the front. As a queue, `offer` adds at the back and `poll` removes from the front. `ArrayDeque` does not allow null elements.
 
+A `Queue<E>` exposes paired methods. `add(e)` throws if a capacity limit prevents insertion; `offer(e)` returns `false`. On an empty queue, `remove()` and `element()` throw `NoSuchElementException`, while `poll()` and `peek()` return `null`. `element()` and `peek()` leave the head in place. A `PriorityQueue` uses its ordering for the head; iterating over it does not promise sorted order.
+
 Java 21 sequenced collections add `addFirst`, `addLast`, `getFirst`, `getLast`, `removeFirst`, `removeLast`, and `reversed`. `reversed` returns a reverse-ordered view. `List`, `Deque`, `SortedSet`, and `LinkedHashSet` are sequenced. `HashSet` is not.
 
 `Comparable.compareTo` defines a class’s natural order. The sign is negative, zero, or positive, in the same style as Week 2’s `Arrays.compare`. `Comparator.comparing` builds an order from a method. `thenComparing` breaks ties with a second order. Sort a `List` with `list.sort(comparator)`.

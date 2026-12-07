@@ -35,15 +35,19 @@ About 300 hours in total. Friday 25 December and Friday 1 January are already da
 | Mock month (weeks 9–12) | 84 |
 | Last three weeks (weeks 13–15) | 48 |
 
-If a chapter is still open on Sunday 17 January, it becomes the first repair in the mock month. After that Sunday the book is a reference. You study the questions you missed.
+If a chapter is still open on Sunday 17 January, it becomes the first repair in the mock month. Use 31 January as the final first-pass checkpoint for any remaining syllabus gaps. Keep the existing mock slots and use the book as a reference for specific questions.
 
 ## How a session is split
 
 **Knowledge week, 3 hours on a weekday**
 
-- 20 min: review yesterday’s misses
-- 2 h: the chapter, every listing typed by you
-- 40 min: questions, then the notebook
+- 75 min: learn concepts and type examples
+- 45 min: investigate open questions with small programs
+- 30 min: coding practice or OCP questions
+- 15 min: update Concept Notes and concise Exam Notes
+- 15 min: revisit earlier rules and mistakes
+
+If a question remains after 45 minutes, continue when it blocks later concepts. Otherwise record it in Pending Questions with an example and a time to revisit it.
 
 **Mock week, 3 hours on a weekday**
 
