@@ -245,11 +245,15 @@ function readRead() {
   try { return JSON.parse(localStorage.getItem(READ_KEY) || "{}") || {}; } catch (error) { return {}; }
 }
 
+function readPct(page) {
+  return page ? page.p ?? page.max ?? 0 : 0;
+}
+
 function saveRead(file, pct, spot) {
   const map = readRead();
   const prev = map[file] || { max: 0, id: "", title: "" };
-  const next = { max: Math.max(prev.max || 0, pct), id: spot.id, title: spot.title, t: Date.now() };
-  if (next.max === prev.max && next.id === prev.id) return;
+  const next = { p: pct, max: Math.max(prev.max || 0, pct), id: spot.id, title: spot.title, t: Date.now() };
+  if (next.p === prev.p && next.id === prev.id) return;
   map[file] = next;
   try { localStorage.setItem(READ_KEY, JSON.stringify(map)); } catch (error) {}
   paintReadBadges();
@@ -269,8 +273,8 @@ function paintReadBadges() {
       badge.className = "read-pct";
       link.append(badge);
     }
-    badge.textContent = page.max + "%";
-    link.title = "讀咗 " + page.max + "%";
+    badge.textContent = readPct(page) + "%";
+    link.title = "讀到 " + readPct(page) + "%";
   });
 }
 
@@ -282,7 +286,7 @@ function paintHome() {
     const last = JSON.parse(localStorage.getItem(LAST_KEY) || "null");
     if (resume && last && last.href) {
       const page = readRead()[last.href.split("#")[0]];
-      const read = page ? ` · 讀咗 ${page.max}%` : "";
+      const read = page ? ` · 讀到 ${readPct(page)}%` : "";
       resume.href = last.href;
       resume.innerHTML = `<small>繼續上次${read}</small><strong>${esc(last.label)}</strong>${last.where ? `<span>${esc(last.where)}</span>` : ""}`;
       resume.hidden = false;
@@ -303,7 +307,7 @@ function paintHome() {
     line.hidden = !page;
     if (!page) return;
     const href = card.dataset.notes + (page.id ? "#" + page.id : "");
-    line.innerHTML = `<p><span>筆記讀咗</span><span class="pct">${page.max}%</span></p><div class="track"><span style="width:${page.max}%"></span></div>${page.title ? `<a class="read-at" href="${esc(href)}">上次：${esc(page.title)}</a>` : ""}`;
+    line.innerHTML = `<p><span>筆記讀到</span><span class="pct">${readPct(page)}%</span></p><div class="track"><span style="width:${readPct(page)}%"></span></div>${page.title ? `<a class="read-at" href="${esc(href)}">上次：${esc(page.title)}</a>` : ""}`;
   });
   const dueCard = document.querySelector("#due");
   if (dueCard) {
@@ -744,7 +748,7 @@ function offerResume() {
   const toast = document.createElement("div");
   toast.className = "read-toast";
   toast.setAttribute("role", "status");
-  toast.innerHTML = `<span><small>上次讀到 · ${saved.max}%</small><strong>${esc(saved.title)}</strong></span><button type="button" class="read-go">繼續</button><button type="button" class="read-x" aria-label="關閉">×</button>`;
+  toast.innerHTML = `<span><small>上次讀到 · ${readPct(saved)}%</small><strong>${esc(saved.title)}</strong></span><button type="button" class="read-go">繼續</button><button type="button" class="read-x" aria-label="關閉">×</button>`;
   document.body.append(toast);
   const close = () => {
     toast.remove();
@@ -1332,10 +1336,10 @@ if (statsMeta && document.querySelector("#stats-overview")) {
   const reads = readRead();
   document.querySelector("#stats-read").innerHTML = `<div class="week-rows read-rows">${(window.OUTLINE || []).map((week) => {
     const page = reads[week.file];
-    const max = page ? page.max : 0;
+    const max = readPct(page);
     const at = page && page.title ? `<a href="${esc(week.file + (page.id ? "#" + page.id : ""))}">上次：${esc(page.title)}</a>` : "未開始";
     return `<div class="week-row ${page ? "good" : "none"}"><span class="wk">${esc(week.week)}</span><div class="track"><span style="width:${max}%"></span></div><span class="num">${page ? max + "%" : "—"}</span><small>${at}</small></div>`;
-  }).join("")}</div><p class="stats-hint">百分比係每週筆記讀到最遠嘅位置。</p>`;
+  }).join("")}</div><p class="stats-hint">百分比係每週筆記上次停低嘅位置。</p>`;
 
   const weeks = [...new Set(qs.map((item) => item.w))];
   document.querySelector("#stats-weeks").innerHTML = `<div class="week-rows">${weeks.map((week) => {
