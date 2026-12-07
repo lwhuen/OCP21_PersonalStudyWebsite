@@ -648,8 +648,8 @@ def home():
     body = f"""<div class="home">
 <header class="hero">
 <p class="kicker">1Z0-830 · 個人溫習站</p>
-<h1>理解 Java，準備 OCP 21</h1>
-<p>用八週筆記建立 Java 心智模型，再用計時題準備 1Z0-830。長遠將呢啲概念用喺 Automation 同 Security Testing。</p>
+<h1>OCP Java SE 21 備考</h1>
+<p>跟八週筆記覆蓋 1Z0-830 考綱，用 Java 心智模型理解考試規則，再用計時 mock 驗證準備程度。</p>
 <p>睇 <a href="strategy.html">溫習策略</a>了解幾時深究、點記筆記，再跟 <a href="study-plan.html">15 週計劃</a>打開當週內容。</p>
 <div class="home-status">
 <a id="resume" class="resume" hidden></a>
