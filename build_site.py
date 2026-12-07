@@ -14,8 +14,8 @@ ASSET_V = "dev"
 SOURCES = [
     ("開始", [
         ("strategy.html", "溫習策略", "溫習策略.md"),
-        ("study-plan.html", "15 週計劃", "OCP-Java-SE-21-study-plan.md"),
-        ("coverage.html", "考綱覆蓋", "OCP21-coverage.md"),
+        ("study-plan.html", "Study Plan", "OCP-Java-SE-21-study-plan.md"),
+        ("coverage.html", "Exam Coverage", "OCP21-coverage.md"),
     ]),
     *[
         (
@@ -650,7 +650,7 @@ def home():
 <p class="kicker">1Z0-830 · 個人溫習站</p>
 <h1>OCP Java SE 21 備考</h1>
 <p>跟八週筆記覆蓋 1Z0-830 考綱，用 Java 心智模型理解考試規則，再用計時 mock 驗證準備程度。</p>
-<p>睇 <a href="strategy.html">溫習策略</a>了解幾時深究、點記筆記，再跟 <a href="study-plan.html">15 週計劃</a>打開當週內容。</p>
+<p>睇 <a href="strategy.html">溫習策略</a>了解幾時深究、點記筆記，再跟 <a href="study-plan.html">Study Plan</a>打開當週內容。</p>
 <div class="home-status">
 <a id="resume" class="resume" hidden></a>
 <a id="due" class="resume due-card" href="review.html" hidden></a>

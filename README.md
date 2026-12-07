@@ -11,8 +11,8 @@
 | 用途 | 檔案 |
 |---|---|
 | 溫習方法 | [`溫習策略.md`](溫習策略.md) |
-| 考綱覆蓋 | [`OCP21-coverage.md`](OCP21-coverage.md) |
-| 15 週日程 | [`OCP-Java-SE-21-study-plan.md`](OCP-Java-SE-21-study-plan.md) |
+| Exam Coverage | [`OCP21-coverage.md`](OCP21-coverage.md) |
+| 最新備考日程 | [`OCP-Java-SE-21-study-plan.md`](OCP-Java-SE-21-study-plan.md) |
 | 每週筆記／詞彙 | `Week-01-notes.md` … `Week-08-notes.md`、對應 `*-glossary.md` |
 | Anki | `Week-0N-anki.apkg`（學完該週再匯入） |
 | 靜態網站產物 | 根目錄的 `*.html`（GitHub Pages）以及 `site/`（本機建置輸出） |
@@ -25,7 +25,7 @@
 ## 怎麼用網站
 
 1. 打開 [首頁](https://lwhuen.github.io/OCP21_PersonalStudyWebsite/)。
-2. 先讀 **溫習策略**，再跟 **15 週計劃**。
+2. 先讀 **溫習策略**，再跟 **Study Plan**。
 3. 只開**當週**筆記；詞彙忘記詞才查。
 4. 側欄可以：
    - 搜尋詞、題、規則
@@ -81,13 +81,13 @@ pip install markdown
 
 ## 溫習節奏（摘要）
 
-- **八週學完 syllabus**
-- **一個月 mock**（Enthuware 由 mock 月先開）
-- **三個 hold 週**保住分數
+- **12 月 7–13 日**補 Operators 同 Control Flow
+- **1 月底**完成第一輪 syllabus，整體預算約 240 小時
+- **2 月**做綜合重溫、補漏同計時 mock，月底目標約 80%
 - 平日每天約 3 小時：75 分鐘新概念、45 分鐘深究、30 分鐘練習、15 分鐘筆記、15 分鐘重溫
 - 最後兩次計時 mock 都要 **≥ 75%（38／50）** 先去考；合格線是 68%
 
-具體日期睇 [15 週計劃](OCP-Java-SE-21-study-plan.md)。門檻同每天 checklist 睇策略同計劃兩個檔。
+具體日期睇 [Study Plan](OCP-Java-SE-21-study-plan.md)。門檻同每天 checklist 睇策略同計劃兩個檔。
 
 ---
 
