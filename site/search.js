@@ -636,7 +636,10 @@ function paintProgress() {
   const flat = chapterSpots(week);
   const at = scrollSpotIndex(flat);
   const chapterTotal = week.chapters.filter((chapter) => chapter.kind === "chapter").length;
-  const pct = at < 0 ? 0 : Math.round(((at + 1) / flat.length) * 100);
+  const doc = document.documentElement;
+  const room = doc.scrollHeight - window.innerHeight;
+  const bottom = window.scrollY >= room - 12;
+  const pct = bottom ? 100 : room > 0 ? Math.min(99, Math.round((window.scrollY / room) * 100)) : 0;
   const spot = at < 0 ? null : flat[at];
   let where = "";
   let status = "一共 " + chapterTotal + " 章";
